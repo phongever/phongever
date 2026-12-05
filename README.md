@@ -21,9 +21,9 @@
 ## 📺 Latest Youtube videos
 
 <!-- YOUTUBE-VIDEO-LIST:START -->
+- [hết lúa chúa lại ban](https://www.youtube.com/shorts/Kvv5sAkzlAQ)
+- [muốn mũ có mũ, muốn khăn có khăn](https://www.youtube.com/shorts/tijqvSlCS84)
 - [đỡ tiền](https://www.youtube.com/shorts/N5Msl26c9Sg)
 - [hú](https://www.youtube.com/shorts/xu5TR1_0ZEI)
 - [xương khớp lục cục](https://www.youtube.com/shorts/kxjYKqwfqQM)
-- [nhìn chướng mắt tí](https://www.youtube.com/shorts/bLy4xrjaz0M)
-- [quá đủ cho 1 ngày](https://www.youtube.com/shorts/HKGAEsP5AlQ)
 <!-- YOUTUBE-VIDEO-LIST:END -->

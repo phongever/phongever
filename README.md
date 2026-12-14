@@ -11,13 +11,11 @@
 ## 📝 Latest blog posts
 
 <!-- BLOG-POST-LIST:START -->
-
-- [Extend the neck&#39;s height](https://phongever.xyz/blog/extend-the-necks-height/)
-- [Start crocheting a balaclava](https://phongever.xyz/blog/start-crocheting-a-balaclava/)
-- [Stay home in cold, rainy weather](https://phongever.xyz/blog/stay-home-in-cold-rainy-weather/)
-- [Completed the presentation](https://phongever.xyz/blog/completed-the-presentation/)
-- [Cut my thumb again](https://phongever.xyz/blog/cut-my-thumb-again/)
-
+- [A package of dried mango](https://phongever.xyz/blog/a-package-of-dried-mango/)
+- [Practice knife skills](https://phongever.xyz/blog/practice-knife-skills/)
+- [Send the balaclava, scarf and earflap hat to Lom](https://phongever.xyz/blog/send-the-balaclava-scarf-and-earflap-hat-to-lom/)
+- [Prepare to send](https://phongever.xyz/blog/prepare-to-send/)
+- [The order hasn&#39;t been delivered](https://phongever.xyz/blog/the-order-hasnt-been-delivered/)
 <!-- BLOG-POST-LIST:END -->
 
 ## 📺 Latest Youtube videos

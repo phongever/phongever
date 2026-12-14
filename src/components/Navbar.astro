@@ -1,22 +1,21 @@
 ---
-import type { Link } from "./interfaces";
+interface Link {
+  label: string;
+  link: string;
+}
 
 const linkList: Link[] = [
   { label: "🏠 Home", link: "/" },
   { label: "🖋️ Blog", link: "/blog" },
-  { label: "🛠️ Projects", link: "/projects" },
-  { label: "📃 Notes", link: "/notes" },
 ];
 ---
 
 <nav class="pt-4">
   <ul class="flex gap-4 list-none pl-0" role="list">
-    {
-      linkList.map((link) => (
-        <li>
-          <a href={link.link}>{link.label}</a>
-        </li>
-      ))
-    }
+    {linkList.map((link) => (
+      <li>
+        <a href={link.link}>{link.label}</a>
+      </li>
+    ))}
   </ul>
 </nav>

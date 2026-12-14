@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import NetlifyCMS from "astro-netlify-cms";
-import { projectStatusList } from "./src/lib/project-status";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -46,57 +45,6 @@ export default defineConfig({
                 widget: "datetime",
                 label: "Date",
                 date_format: "DD-MM-YYYY",
-              },
-              { name: "body", widget: "markdown", label: "Body" },
-            ],
-          },
-          {
-            name: "notes",
-            label: "Notes",
-            folder: "src/content/notes",
-            create: true,
-            delete: true,
-            view_groups: [{ field: "tags", label: "Tag" }],
-            fields: [
-              {
-                name: "title",
-                widget: "string",
-                label: "Title",
-              },
-              {
-                name: "tags",
-                widget: "relation",
-                label: "Tag",
-                collection: "tags",
-                value_field: "title",
-                search_fields: ["title"],
-                multiple: true,
-              },
-              { name: "body", widget: "markdown", label: "Body" },
-            ],
-          },
-          {
-            name: "tags",
-            label: "Tags",
-            folder: "src/content/tags",
-            create: true,
-            delete: true,
-            fields: [{ name: "title", widget: "string", label: "Title" }],
-          },
-          {
-            name: "projects",
-            label: "Projects",
-            folder: "src/content/projects",
-            create: true,
-            delete: true,
-            fields: [
-              { name: "title", widget: "string", label: "Title" },
-              {
-                name: "status",
-                widget: "select",
-                label: "Status",
-                default: "Idea",
-                options: projectStatusList,
               },
               { name: "body", widget: "markdown", label: "Body" },
             ],

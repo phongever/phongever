@@ -1,13 +1,5 @@
 import { defineConfig } from "astro/config";
 import NetlifyCMS from "astro-netlify-cms";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import timezone from "dayjs/plugin/timezone";
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
-
-dayjs.tz.setDefault("Asia/Ho_Chi_Minh");
 
 // https://astro.build/config
 export default defineConfig({

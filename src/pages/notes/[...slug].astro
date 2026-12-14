@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 
 interface Props {
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
       );
 
       return tags.map((tag) => ({
-        params: { slug: `${tag.slug}/${note.slug}` },
+        params: { slug: `${tag.id}/${note.id}` },
         props: { tags, note },
       }));
     })
@@ -26,21 +26,20 @@ export async function getStaticPaths() {
 }
 
 const { tags, note } = Astro.props;
-const { Content } = await note.render();
+const { Content } = await render(note);
 const title = note.data.title;
 ---
 
 <Layout title={title}>
   <h1>{title}</h1>
   <p>
-    🏷️ {
-      tags.map((tag, i, arr) => (
-        <>
-          <a href={`/notes/${tag.slug}`}>{tag.data.title}</a>
-          {i + 1 !== arr.length ? <span>, </span> : null}
-        </>
-      ))
-    }
+    🏷️{" "}
+    {tags.map((tag, i, arr) => (
+      <>
+        <a href={`/notes/${tag.id}`}>{tag.data.title}</a>
+        {i + 1 !== arr.length ? <span>, </span> : null}
+      </>
+    ))}
   </p>
   <Content />
 </Layout>

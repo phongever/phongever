@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { formatDate } from "../../utils";
 
@@ -11,20 +11,18 @@ export async function getStaticPaths() {
   const blogPosts = await getCollection("blog");
 
   return blogPosts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const title = post.data.title;
 ---
 
 <Layout title={title}>
   <h1>{title}</h1>
-  <p>
-    📅 {formatDate(post.data.date)}
-  </p>
+  <p>📅 {formatDate(post.data.date)}</p>
   <Content />
 </Layout>

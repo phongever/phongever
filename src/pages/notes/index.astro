@@ -5,13 +5,11 @@ import Layout from "../../layouts/Layout.astro";
 const tags = await getCollection("tags");
 const notes = await getCollection("notes");
 const notesWithTag = notes.map((note) => {
-  const tagSlug = tags.find(
-    (tag) => tag.data.title === note.data.tags[0],
-  )?.slug;
+  const tagId = tags.find((tag) => tag.data.title === note.data.tags[0])?.id;
 
   return {
     ...note,
-    slug: `${tagSlug}/${note.slug}`,
+    slug: `${tagId}/${note.id}`,
   };
 });
 const title = "📃 Notes";
@@ -19,24 +17,20 @@ const title = "📃 Notes";
 
 <Layout title={title}>
   <section class="flex gap-4 flex-wrap">
-    {
-      tags.map((tag) => (
-        <p class="m-0">
-          <span class="mr-1">🏷️</span>
-          <a href={`/notes/${tag.slug}`}>{tag.data.title}</a>
-        </p>
-      ))
-    }
+    {tags.map((tag) => (
+      <p class="m-0">
+        <span class="mr-1">🏷️</span>
+        <a href={`/notes/${tag.id}`}>{tag.data.title}</a>
+      </p>
+    ))}
   </section>
   <hr />
   <section class="space-y-4">
-    {
-      notesWithTag.map((note) => (
-        <article>
-          <a href={`/notes/${note.slug}`}>{note.data.title}</a>
-        </article>
-      ))
-    }
+    {notesWithTag.map((note) => (
+      <article>
+        <a href={`/notes/${note.slug}`}>{note.data.title}</a>
+      </article>
+    ))}
   </section>
 </Layout>
 

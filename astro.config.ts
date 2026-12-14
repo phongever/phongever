@@ -1,7 +1,6 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import NetlifyCMS from "astro-netlify-cms";
-import { projectStatusList } from "./src/pages/projects/projects.i";
+import { projectStatusList } from "./src/lib/project-status";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
@@ -20,9 +19,6 @@ export default defineConfig({
     },
   },
   integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
     NetlifyCMS({
       config: {
         backend: import.meta.env.PROD

@@ -1,7 +1,7 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { ProjectStatus, projectStatusEmoji } from "./projects.i";
+import { ProjectStatus, projectStatusEmoji } from "../../lib/project-status";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -11,22 +11,20 @@ export async function getStaticPaths() {
   const projects = await getCollection("projects");
 
   return projects.map((project) => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: { project },
   }));
 }
 
 const { project } = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 const title = `${projectStatusEmoji[project.data.status as ProjectStatus]} ${
   project.data.title
 }`;
 ---
 
 <Layout title={title}>
-  <h1>
-    {title}
-  </h1>
+  <h1>{title}</h1>
   <Content />
 </Layout>
 

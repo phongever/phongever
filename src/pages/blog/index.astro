@@ -12,14 +12,12 @@ const title = "🖋️ Blog";
 
 <Layout title={title}>
   <section class="space-y-4">
-    {
-      sortedBlogPosts.map((post) => (
-        <article>
-          <span>{formatDate(post.data.date)}</span>
-          <span class="mx-2">---</span>
-          <a href={`/blog/${post.slug}`}> {post.data.title}</a>
-        </article>
-      ))
-    }
+    {sortedBlogPosts.map((post) => (
+      <article>
+        <span>{formatDate(post.data.date)}</span>
+        <span class="mx-2">---</span>
+        <a href={`/blog/${post.id}`}> {post.data.title}</a>
+      </article>
+    ))}
   </section>
 </Layout>

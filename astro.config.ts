@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import NetlifyCMS from "astro-netlify-cms";
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,52 +8,4 @@ export default defineConfig({
       theme: "monokai",
     },
   },
-  integrations: [
-    NetlifyCMS({
-      config: {
-        backend: import.meta.env.PROD
-          ? {
-              name: "github",
-              repo: "phongever/phongever",
-            }
-          : {
-              name: "git-gateway",
-            },
-        publish_mode: "editorial_workflow",
-        media_folder: "src/content/uploads",
-        public_folder: "../uploads",
-        collections: [
-          {
-            name: "blog",
-            label: "Blog",
-            folder: "src/content/blog",
-            create: true,
-            delete: true,
-            fields: [
-              { name: "title", widget: "string", label: "Title" },
-              {
-                name: "date",
-                widget: "datetime",
-                label: "Date",
-                date_format: "DD-MM-YYYY",
-              },
-              { name: "body", widget: "markdown", label: "Body" },
-            ],
-          },
-          {
-            label: "Pages",
-            name: "pages",
-            files: [
-              {
-                label: "Home",
-                name: "home",
-                file: "src/content/pages/home.md",
-                fields: [{ label: "Body", name: "body", widget: "markdown" }],
-              },
-            ],
-          },
-        ],
-      },
-    }),
-  ],
 });

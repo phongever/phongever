@@ -1,0 +1,60 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Content Manager</title>
+  </head>
+  <body>
+    <div id="nc-root"></div>
+    <script>
+      import CMS from "decap-cms-app";
+
+      CMS.init({
+        config: {
+          backend: import.meta.env.PROD
+            ? {
+                name: "github",
+                repo: "phongever/phongever",
+              }
+            : {
+                name: "git-gateway",
+              },
+          publish_mode: "editorial_workflow",
+          media_folder: "src/content/uploads",
+          public_folder: "../uploads",
+          collections: [
+            {
+              name: "blog",
+              label: "Blog",
+              folder: "src/content/blog",
+              create: true,
+              delete: true,
+              fields: [
+                { name: "title", widget: "string", label: "Title" },
+                {
+                  name: "date",
+                  widget: "datetime",
+                  label: "Date",
+                  date_format: "DD-MM-YYYY",
+                },
+                { name: "body", widget: "markdown", label: "Body" },
+              ],
+            },
+            {
+              label: "Pages",
+              name: "pages",
+              files: [
+                {
+                  label: "Home",
+                  name: "home",
+                  file: "src/content/pages/home.md",
+                  fields: [{ label: "Body", name: "body", widget: "markdown" }],
+                },
+              ],
+            },
+          ],
+        },
+      });
+    </script>
+  </body>
+</html>

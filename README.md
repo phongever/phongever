@@ -21,9 +21,9 @@
 ## 📺 Latest Youtube videos
 
 <!-- YOUTUBE-VIDEO-LIST:START -->
+- [Chien và Gia Huy](https://www.youtube.com/shorts/kgas1_FenLU)
 - [冷](https://www.youtube.com/shorts/HXp8GtIfsKg)
 - [xơ cua](https://www.youtube.com/shorts/OQ760WyRer8)
 - [bướm còn nguyên](https://www.youtube.com/shorts/wmkIabPcHYo)
 - [hết lúa chúa lại ban](https://www.youtube.com/shorts/Kvv5sAkzlAQ)
-- [muốn mũ có mũ, muốn khăn có khăn](https://www.youtube.com/shorts/tijqvSlCS84)
 <!-- YOUTUBE-VIDEO-LIST:END -->

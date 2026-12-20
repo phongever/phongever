@@ -28,7 +28,7 @@ const config = {
           widget: "datetime",
           label: "Date",
           default: "{{now}}",
-          date_format: "YYYY-MM-DD",
+          format: "YYYY-MM-DD[T]00:00:00.000[Z]",
         },
         {
           name: "body",

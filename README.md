@@ -21,9 +21,9 @@
 ## 📺 Latest Youtube videos
 
 <!-- YOUTUBE-VIDEO-LIST:START -->
+- [cứu](https://www.youtube.com/shorts/z75iYgaVous)
+- [đẹp liền](https://www.youtube.com/shorts/W4WZQ1dEz0s)
 - [nín thở](https://www.youtube.com/shorts/dL7WwN0lVTc)
 - [Chien và Gia Huy](https://www.youtube.com/shorts/kgas1_FenLU)
 - [冷](https://www.youtube.com/shorts/HXp8GtIfsKg)
-- [xơ cua](https://www.youtube.com/shorts/OQ760WyRer8)
-- [bướm còn nguyên](https://www.youtube.com/shorts/wmkIabPcHYo)
 <!-- YOUTUBE-VIDEO-LIST:END -->

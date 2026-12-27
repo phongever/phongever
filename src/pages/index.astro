@@ -1,10 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Content } from "../content/pages/home.md";
+import { pageTitles } from "@config/page-titles";
 
-const title = "🏠 Home";
+const title = pageTitles.home;
 ---
 
-<Layout title={title}><Content /></Layout>
+<Layout title={title}>
+  <Content />
+</Layout>
 
 <style></style>

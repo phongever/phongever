@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BlogYearChronicle from "../../components/BlogYearChronicle.astro";
 import Layout from "../../layouts/Layout.astro";
+import { pageTitles } from "@config/page-titles";
 import { formatDate, getYear } from "../../utils";
 
 const allBlogPosts = await getCollection("blog");
@@ -19,7 +20,7 @@ const previousYears = [
       .filter((year) => year < currentYear),
   ),
 ].toSorted((a, b) => b - a);
-const title = "🖋️ Blog";
+const title = pageTitles.blog;
 ---
 
 <Layout title={title}>

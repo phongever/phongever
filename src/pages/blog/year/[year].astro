@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BlogYearChronicle from "../../../components/BlogYearChronicle.astro";
 import Layout from "../../../layouts/Layout.astro";
+import { pageTitles } from "@config/page-titles";
 import { getYear } from "../../../utils";
 
 export async function getStaticPaths() {
@@ -25,7 +26,7 @@ const yearPosts = blogPosts
 const years = [...new Set(blogPosts.map((post) => getYear(post.data.date)))]
   .filter((availableYear) => availableYear <= currentYear)
   .toSorted((a, b) => b - a);
-const title = `🖋️ Blog - ${year}`;
+const title = pageTitles.blogYear(year);
 ---
 
 <Layout title={title}>

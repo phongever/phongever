@@ -1,5 +1,6 @@
 ---
 import Navbar from "../components/Navbar.astro";
+import { pageTitles } from "@config/page-titles";
 import "../styles/base.css";
 
 interface Props {
@@ -7,7 +8,6 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const siteName = "Phongever";
 const description = "👋 Hi, I am Phong";
 ---
 
@@ -19,7 +19,7 @@ const description = "👋 Hi, I am Phong";
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} - {siteName}</title>
+    <title>{title} - {pageTitles.siteName}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,9 +27,7 @@ const description = "👋 Hi, I am Phong";
       rel="stylesheet"
     />
   </head>
-  <body
-    class="font-serif bg-stone-100 max-w-2xl mx-auto px-4 text-lg selection:bg-rose-900 selection:text-white"
-  >
+  <body class="font-serif bg-stone-100 max-w-2xl mx-auto px-4 text-lg selection:bg-rose-900 selection:text-white">
     <Navbar />
     <main class="py-4">
       <slot />

@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../utils";
+
+interface Props {
+  years: number[];
+  currentYear: number;
+  selectedYear?: number;
+  posts?: CollectionEntry<"blog">[];
+}
+
+const { years, currentYear, selectedYear, posts = [] } = Astro.props;
+---
+
+{years.length > 0 && (
+  <nav class="mt-8" aria-label="Blog archives by year">
+    <div class="space-y-6 border-l border-stone-400 pl-5">
+      {years.map((year) => (
+        <div class="relative">
+          <span
+            class="absolute -left-6 top-2 h-2 w-2 rounded-full bg-emerald-900"
+            aria-hidden="true"
+          />
+          {year === selectedYear ? (
+            <>
+              <p class="my-0 font-semibold">{year}</p>
+              <section class="mt-4 space-y-4">
+                {posts.map((post) => (
+                  <article>
+                    <span>{formatDate(post.data.date)}</span>
+                    <span class="mx-2">---</span>
+                    <a href={`/blog/${post.id}`}> {post.data.title}</a>
+                  </article>
+                ))}
+              </section>
+            </>
+          ) : (
+            <a href={year === currentYear ? "/blog" : `/blog/year/${year}`}>
+              {year}
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </nav>
+)}

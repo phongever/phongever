@@ -1,18 +1,30 @@
 ---
 import { getCollection } from "astro:content";
+import BlogYearChronicle from "../../components/BlogYearChronicle.astro";
 import Layout from "../../layouts/Layout.astro";
-import { formatDate } from "../../utils";
+import { formatDate, getYear } from "../../utils";
 
 const allBlogPosts = await getCollection("blog");
+const currentYear = getYear();
 const sortedBlogPosts = allBlogPosts.toSorted(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
+const currentYearPosts = sortedBlogPosts.filter(
+  (post) => getYear(post.data.date) === currentYear,
+);
+const previousYears = [
+  ...new Set(
+    sortedBlogPosts
+      .map((post) => getYear(post.data.date))
+      .filter((year) => year < currentYear),
+  ),
+].toSorted((a, b) => b - a);
 const title = "🖋️ Blog";
 ---
 
 <Layout title={title}>
   <section class="space-y-4">
-    {sortedBlogPosts.map((post) => (
+    {currentYearPosts.map((post) => (
       <article>
         <span>{formatDate(post.data.date)}</span>
         <span class="mx-2">---</span>
@@ -20,4 +32,5 @@ const title = "🖋️ Blog";
       </article>
     ))}
   </section>
+  <BlogYearChronicle years={previousYears} currentYear={currentYear} />
 </Layout>
